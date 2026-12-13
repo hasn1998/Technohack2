@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechnoBox - Hassan Masto</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">PS4 HOST</div>
+      <h1 class="brand-title">TechnoBox</h1>
+      <p class="author-credit">Hassan Masto</p>
+      <p id="fw-status" class="status-box">Detecting PlayStation 4 system firmware...</p>
+    </header>
+
+    <section class="actions" id="auto-action-area" style="display: none;">
+      <a id="auto-launch-btn" class="btn primary" href="#">Auto-Launch Matched Firmware</a>
+    </section>
+
+    <section class="grid">
+      <a class="card" href="./505/index.html">
+        <span class="fw">FW 5.05</span>
+        <span class="desc">Open 5.05 section</span>
+      </a>
+
+      <a class="card" href="./672goldhen/index.html">
+        <span class="fw">FW 6.72 GoldHEN</span>
+        <span class="desc">Open 6.72 section</span>
+      </a>
+
+      <a class="card" href="./900goldhen/index.html">
+        <span class="fw">FW 9.00 GoldHEN</span>
+        <span class="desc">Open 9.00 (GoldHEN) section</span>
+      </a>
+
+      <a class="card" href="./900v3/index.html">
+        <span class="fw">FW 9.00 v3</span>
+        <span class="desc">Open 9.00 (v3) section</span>
+      </a>
+
+      <a class="card" href="./g2all/index.html">
+        <span class="fw">Multi / G2All</span>
+        <span class="desc">Open G2All section</span>
+      </a>
+
+      <a class="card" href="./restore/index.html">
+        <span class="fw">Restore</span>
+        <span class="desc">Restore tools</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      <span>TechnoBox</span>
+      <span>•</span>
+      <span>By Hassan Masto</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const ua = navigator.userAgent || "";
+      const statusEl = document.getElementById("fw-status");
+      const actionArea = document.getElementById("auto-action-area");
+      const autoBtn = document.getElementById("auto-launch-btn");
+
+      const ps4Match = ua.match(/PlayStation 4\/([0-9.]+)/i);
+
+      if (!ps4Match) {
+        statusEl.textContent = "Opened on a standard browser — choose a section manually below.";
+        return;
+      }
+
+      const fw = ps4Match[1];
+      statusEl.textContent = `PlayStation 4 detected — Firmware: ${fw}`;
+
+      let targetUrl = null;
+      let labelText = "";
+
+      if (fw.startsWith("5.05")) {
+        targetUrl = "./505/index.html";
+        labelText = "Launch FW 5.05";
+      } else if (fw.startsWith("6.72")) {
+        targetUrl = "./672goldhen/index.html";
+        labelText = "Launch FW 6.72";
+      } else if (fw.startsWith("9.00")) {
+        targetUrl = "./900goldhen/index.html";
+        labelText = "Launch FW 9.00";
+      }
+
+      if (targetUrl) {
+        autoBtn.href = targetUrl;
+        autoBtn.textContent = labelText;
+        actionArea.style.display = "block";
+      } else {
+        statusEl.textContent = `Detected firmware (${fw}) has no direct auto-route here — select a section manually.`;
+      }
+    })();
+  </script>
+</body>
+</html>
